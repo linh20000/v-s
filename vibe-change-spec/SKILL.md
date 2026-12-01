@@ -15,6 +15,10 @@ description: >
 Handles scope changes at any point during the build — safely, in the right order.
 Always assesses impact first. Always waits for confirmation. Never edits files speculatively.
 
+## Output language
+
+Write all user-facing messages and generated project prose in Vietnamese. Keep commands, paths, task IDs, and required schema/status tokens unchanged.
+
 **Always run in Plan Mode (Shift+Tab). Do not write any code in this skill.**
 
 ---
@@ -141,13 +145,13 @@ If the change is reverting a previous scope change (e.g. "remove the PDF feature
 
 ## Step 4 — Tell the user impact before touching anything
 
-> **Change requested:** [one sentence plain English]
+> **Change requested:** [one sentence in Vietnamese]
 >
 > **Build stage:** [Before code / Between tasks / Mid-phase / Cross-phase / Post-completion]
 >
 > **What this affects:**
-> - Spec: [what changes in plain English]
-> - Tasks: [N new / M retrofit / K removed — plain English]
+> - Spec: [what changes, in Vietnamese]
+> - Tasks: [N new / M retrofit / K removed — in Vietnamese]
 > - Code already built: [affected — what needs revisiting / not affected]
 > - Architecture: [patterns affected / not affected]
 >
@@ -238,21 +242,21 @@ Skip and state explicitly if no impact.
 
 ## Step 9 — Update vibe/TASKS.md
 
-All TASKS.md updates in plain English. Task IDs stay for agent sequencing.
+Write all TASKS.md descriptions and notes in Vietnamese. Keep task IDs for agent sequencing.
 
 **Adding new tasks** — expand inline feature block, insert in correct sequence.
-**Adding retrofit tasks** — add HM-001-R style entries inline with plain English.
-**Removing tasks** — strikethrough inline with plain English reason.
+**Adding retrofit tasks** — add HM-001-R style entries inline with Vietnamese descriptions.
+**Removing tasks** — strikethrough inline with a Vietnamese reason.
 **Reverting** — add retrofit tasks for any completed work that needs undoing.
 
 Always update "What just happened" and "What's next":
 ```
 ## What just happened
-🔄 Scope change: [plain English — what changed and why]
+🔄 Scope change: [Vietnamese summary of what changed and why]
    [N new tasks / M retrofits / K removed]
 
 ## What's next
-⬜ [TASK-ID] · [plain English next task]
+⬜ [TASK-ID] · [next task in Vietnamese]
 Say "next" to continue.
 ```
 
@@ -372,9 +376,9 @@ git commit -m "docs(BACKLOG): add [feature-name] — deferred [date]"
 ```
 ✅ Scope change complete.
 
-**What changed:** [plain English — one or two sentences]
+**What changed:** [one or two sentences in Vietnamese]
 **Your task list is updated** — open vibe/TASKS.md to see the new sequence.
-**Next task:** [plain English]
+**Next task:** [Vietnamese description]
 
 Say "next" to continue building.
 ```

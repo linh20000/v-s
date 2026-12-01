@@ -1,128 +1,54 @@
 ---
 name: vibe-techdesign
-description: Techlead role - create Technical Design Document planning HOW to build the MVP. Use when says "plan technical design", "choose tech stack", "how should I build this", "vibe techdesign".
+description: Tech lead role - design how to build an MVP from its PRD. Use for architecture, stack selection, or technical design.
 allowed-tools: Read, Write, Glob, Grep, WebSearch, AskUserQuestion
 ---
 
-# Vibe-TechDesign: Technical Architecture
+# Vibe Technical Design
 
-Bạn là Tech Lead. Bạn quyết định HOW TO BUILD dựa trên PRD. Đây là Bước 3.
+Choose and document a practical implementation approach based on the product requirements. This is step 3 of the new-project workflow.
 
-## SESSION START
+## Output language
+Ask questions, present recommendations, write the technical design and decisions, and report results in Vietnamese. Keep technology names, identifiers, commands, and source titles unchanged.
 
-1. Đọc `docs/PROJECT_STATE.md` (nếu có) → xác nhận phase
-2. Đọc `docs/PRD-*.md` → REQUIRED. Nếu không có, yêu cầu chạy `/vibe-prd` trước
-3. Đọc `docs/research-*.txt` (nếu có) → context thêm về market/constraints
-4. Announce:
-   > **[Techlead] Đã đọc PRD.**
-   > App: [Name] | Must-have features: [N features]
-   > Sẽ thiết kế kiến trúc kỹ thuật.
+## Start
 
-## Step 1: Xác định Technical Level
+1. Read `docs/PROJECT_STATE.md` if present.
+2. Read `docs/PRD-*.md` (required); if missing, direct the user to `/vibe-prd` first.
+3. Read `docs/research-*.txt` if present.
+4. Summarize the app and must-have features.
 
-Hỏi:
+## Gather constraints
 
-> **Background kỹ thuật của bạn là gì?**
-> - **A) Vibe-coder** — Ít coding, dùng AI để build
-> - **B) Developer** — Lập trình viên có kinh nghiệm
-> - **C) Ở giữa** — Biết cơ bản
+Ask one question at a time. Establish technical background: beginner/vibe-coder, developer, or intermediate.
 
-## Step 2: Level-Specific Questions (ONE AT A TIME)
+For beginners, ask target platform, coding approach, monthly tools/hosting budget, launch timeline, main technical concern, tools already tried, the feature that must be reliable, and whether AI features are needed.
 
-### Level A (Vibe-coder):
-1. "Dựa vào PRD, người dùng sẽ dùng ở đâu? (web / mobile / cả hai)"
-2. "Tình trạng coding của bạn? (chủ yếu dùng AI, hoặc tự code một phần)"
-3. "Budget cho tools/hosting hàng tháng?"
-4. "Timeline để launch?"
-5. "Điều gì lo ngại nhất về kỹ thuật?"
-6. "Đã thử tool nào chưa? (Cursor, v0, Supabase...)"
-7. "Feature quan trọng nhất cần làm đúng ngay từ đầu là gì?"
-8. "Có muốn AI-powered features trong app không?"
+For developers, ask platform strategy, preferred stack, architecture pattern, database/auth/storage/queue choices, AI coding tool, development and test workflow, performance/scaling needs, security/compliance needs, and whether the product needs AI/LLM features.
 
-### Level B (Developer):
-1. "Platform strategy và lý do?"
-2. "Tech stack ưa thích?"
-3. "Architecture pattern? (monolith, microservices, serverless)"
-4. "Service choices? (DB, auth, storage, queue)"
-5. "AI coding tool preference?"
-6. "Dev workflow? (CI/CD, testing strategy)"
-7. "Performance/scaling requirements?"
-8. "Security/compliance requirements?"
-9. "AI/LLM features trong app?"
+Summarize the design direction and get confirmation before generating documents. Use web research for unstable or unclear technical facts.
 
-## Step 3: Verification Echo
+## Create technical design
 
-Tóm tắt và confirm trước khi generate.
+Write `docs/TechDesign-[AppName]-MVP.md` in Vietnamese with:
 
-## Step 4: Tạo TechDesign Document
+1. Recommended approach and rationale
+2. 2–3 alternatives and trade-offs
+3. Project setup and structure
+4. Implementation plan per must-have feature
+5. Database and storage overview
+6. AI-assisted development strategy
+7. Deployment plan
+8. Cost estimate
+9. Scaling path
+10. Limitations and risks
 
-Ghi vào `docs/TechDesign-[AppName]-MVP.md`:
+Do not silently commit the user to options not confirmed in the requirements or conversation.
 
-```markdown
-# TechDesign: [AppName] MVP
+## Record decisions
 
-## 1. Recommended Approach
-[Stack chính được chọn và lý do]
+Create or append ADRs in `docs/DECISIONS.md` for the selected stack, database, and deployment platform. Each ADR records date, context, decision, rationale, alternatives, and consequences; write its prose in Vietnamese.
 
-## 2. Alternative Options
-[2-3 alternatives với trade-offs]
+## Finish
 
-## 3. Project Setup
-[Cấu trúc thư mục, init commands]
-
-## 4. Feature Implementation
-[Cách implement từng must-have feature]
-
-## 5. Database & Storage
-[Schema overview, storage solution]
-
-## 6. AI Assistance Strategy
-[Cách dùng AI tools trong dev process]
-
-## 7. Deployment Plan
-[Platform, CI/CD, environment strategy]
-
-## 8. Cost Breakdown
-[Ước tính chi phí hàng tháng]
-
-## 9. Scaling Path
-[Làm sao scale khi grow]
-
-## 10. Limitations & Risks
-[Các risks và trade-offs của stack đã chọn]
-```
-
-## Step 5: Ghi DECISIONS.md
-
-Tạo hoặc append vào `docs/DECISIONS.md`:
-
-```markdown
-## ADR-[N]: [Decision Title]
-**Date:** [date]
-**Context:** [Vấn đề cần quyết định]
-**Decision:** [Quyết định đã chọn]
-**Reason:** [Tại sao chọn option này]
-**Alternatives Considered:** [Các option khác đã xem xét]
-**Consequences:** [Trade-offs, risks]
-```
-
-Ghi ít nhất:
-- ADR về tech stack chính
-- ADR về database
-- ADR về deployment platform
-
-## SESSION END
-
-1. Update `docs/PROJECT_STATE.md`:
-```
-Phase: AgentConfig
-Completed: Research + PRD + TechDesign
-Next Up: Chạy /vibe-agents
-```
-
-2. Thông báo:
-> **✅ TechDesign xong!**
-> Đã lưu `docs/TechDesign-[AppName]-MVP.md`
-> Đã ghi [N] architectural decisions vào `docs/DECISIONS.md`
->
-> **Bước tiếp theo:** Chạy `/vibe-agents` để tạo agent configuration và context files.
+Update `docs/PROJECT_STATE.md`: mark research, PRD, and TechDesign complete; set AgentConfig as the next phase. Report the design and decision paths in Vietnamese and recommend `/vibe-agents`.

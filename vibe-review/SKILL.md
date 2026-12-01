@@ -20,6 +20,10 @@ Evidence-based. Every finding backed by file path and line number.
 
 **Always run in Plan Mode (Shift+Tab). Never writes feature code.**
 
+## Output language
+
+Write review findings, reports, task descriptions, and user-facing messages in Vietnamese. Keep severity labels, task IDs, commands, paths, and required schema/status values unchanged.
+
 ---
 
 ## The O'Reilly principle this enforces
@@ -341,7 +345,7 @@ If a finding cannot be backed by evidence — it does not go in the report.
 ```
 🔴 Review fixes required — Phase [N] gate (0/N)
    Must complete before Phase [N+1] begins.
-   [ ] RFX-001 · [P0 fix — plain English]
+   [ ] RFX-001 · [P0 fix — Vietnamese description]
                  File: [path] · Issue: [one line]
    → Full report: vibe/reviews/phase-[N]-review.md
 
